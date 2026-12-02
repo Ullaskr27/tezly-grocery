@@ -27,7 +27,9 @@ const numberWords = [
   "twenty", ...["one", "two", "three", "four", "five", "six", "seven", "eight", "nine"].map((word) => `twenty ${word}`), "thirty",
 ];
 const numberPattern = `(?:\\d+|${[...numberWords].reverse().join("|")})`;
-const servingPattern = new RegExp(`\\b(${numberPattern})\\s+(?:people|persons?|servings?|adults?|guests?)\\b|\\bfor\\s+(${numberPattern})(?=\\s*(?:$|[,.!?])|\\s+with\\b)`, "i");
+const servingPattern = new RegExp(
+  `\\b(${numberPattern})\\s+(?:people|ppl|persons?|servings?|adults?|guests?)\\b|\\b(?:for|serves)\\s+(${numberPattern})(?=\\s*(?:$|[,.!?](?!\\d))|\\s+with\\b)`,
+);
 
 export function findServingCount(query: string) {
   const match = servingPattern.exec(query.toLowerCase().replace(/\btwenty-/g, "twenty "));

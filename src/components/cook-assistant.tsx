@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { buildChecklist, findServingCount, MAX_SERVINGS, type CookResult } from "@/lib/cook";
-import type { PricedCart } from "@/lib/types";
+import type { PricedCart, ProductCard } from "@/lib/types";
 import { rupees, useApp, useCart } from "./providers";
 import { Sheet } from "./sheet";
 
@@ -81,7 +81,7 @@ export function CookAssistant() {
     setError(null);
     let added = false;
     try {
-      const byVariant = new Map<number, { card: (typeof selected)[number]["card"]; qty: number; previousQty: number }>();
+      const byVariant = new Map<number, { card: ProductCard; qty: number; previousQty: number }>();
       for (const { card, qty } of selected) {
         const line = byVariant.get(card.variantId);
         if (line) line.qty += qty;

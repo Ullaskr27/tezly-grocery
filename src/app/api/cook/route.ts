@@ -3,7 +3,7 @@ import { aiEnabled } from "@/lib/ai/model";
 import { planRecipe } from "@/lib/ai/recipe";
 import { getLocation } from "@/lib/catalog";
 import { BIRYANI_CHOICES, RECIPE_CHOICES, type CookResult } from "@/lib/cook";
-import { BASE_SERVINGS, builtInRecipes, findCookProducts, identifyRecipe } from "@/lib/cook-recipes";
+import { BASE_SERVINGS, builtInRecipes, findCookProducts, identifyRecipe, type RecipeGrocery } from "@/lib/cook-recipes";
 import { fail, ok, parseBody } from "@/lib/http";
 
 export const runtime = "nodejs";
@@ -24,7 +24,7 @@ export async function POST(req: Request) {
   if (!location?.storeId) return fail(409, "Set your delivery location to check stock and prices.");
 
   let dish: string;
-  let groceries;
+  let groceries: RecipeGrocery[];
   if (recipe) {
     dish = recipe;
     groceries = builtInRecipes[recipe];

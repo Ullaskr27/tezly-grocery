@@ -9,7 +9,7 @@ const recipeSchema = z.strictObject({
   tip: z.string().describe("One short cooking tip"),
   ingredients: z.array(z.strictObject({
     item: z.string().describe("Ingredient name"),
-    search_term: z.string().describe("One to three words naming the grocery ingredient, without a brand or quantity"),
+    search_term: z.string().describe("One to three words naming the grocery ingredient, using its singular form where natural (e.g. tomato or basmati rice). No brand or quantity."),
     amount: z.number().describe("Positive quantity scaled to the requested servings"),
     unit: z.enum(COOK_UNITS).describe("Grams, millilitres or pieces"),
     pantry_staple: z.boolean(),

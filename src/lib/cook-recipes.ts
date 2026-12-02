@@ -10,7 +10,7 @@ export interface RecipeGrocery extends IngredientAmount {
 
 export const BASE_SERVINGS = 4;
 
-const onion = { name: "Onions", amount: 250, unit: "g", searchTerm: "onion", productNames: ["onion", "onions"] } as const;
+const onion: RecipeGrocery = { name: "Onions", amount: 250, unit: "g", searchTerm: "onion", productNames: ["onion", "onions"] };
 const oil: RecipeGrocery = {
   name: "Oil", amount: 45, unit: "ml", searchTerm: "oil",
   productNames: ["sunflower oil", "groundnut oil", "rice bran oil", "vegetable oil", "canola oil", "cooking oil"],
@@ -18,7 +18,7 @@ const oil: RecipeGrocery = {
 const salt: RecipeGrocery = { name: "Salt", amount: 8, unit: "g", searchTerm: "salt", productNames: ["iodised salt", "table salt", "sea salt", "salt"] };
 const biryaniBase: RecipeGrocery[] = [
   { name: "Basmati rice", amount: 300, unit: "g", searchTerm: "basmati rice" },
-  { ...onion, productNames: [...onion.productNames] },
+  onion,
   { name: "Curd", amount: 150, unit: "g", searchTerm: "curd", productNames: ["curd", "dahi", "plain yogurt"] },
   { name: "Ginger-garlic paste", amount: 30, unit: "g", searchTerm: "ginger garlic paste" },
   { name: "Mint", amount: 20, unit: "g", searchTerm: "mint leaves" },
@@ -47,7 +47,7 @@ export const builtInRecipes = {
   ],
   Poha: [
     { name: "Thick poha", amount: 260, unit: "g", searchTerm: "poha", productNames: ["poha thick", "thick poha", "flattened rice"] },
-    { ...onion, amount: 150, productNames: [...onion.productNames] },
+    { ...onion, amount: 150 },
     { name: "Peanuts", amount: 50, unit: "g", searchTerm: "peanuts" },
     { name: "Curry leaves", amount: 8, unit: "g", searchTerm: "curry leaves" },
     { name: "Green chilli", amount: 10, unit: "g", searchTerm: "green chilli" },
